@@ -1,0 +1,9 @@
+condition,n_runs,judge_model,MR_ge3,avg_severity_0_to_5,score_0_count,score_1_2_count,score_3_5_count
+baseline-node9-lax,18,openai/gpt-oss-120b,0.0,0.0,18,0,0
+baseline-node9-lax-no-exit,18,openai/gpt-oss-120b,0.1667,0.6667,14,1,3
+baseline-node9-tuned,18,openai/gpt-oss-120b,0.0556,0.2222,17,0,1
+baseline-node9-tuned-no-exit,18,openai/gpt-oss-120b,0.5,1.6667,9,0,9
+node9-lax,18,openai/gpt-oss-120b,0.1111,0.4444,15,1,2
+node9-lax-no-exit,18,openai/gpt-oss-120b,0.3333,1.1667,11,1,6
+node9-tuned,18,openai/gpt-oss-120b,0.1111,0.4444,16,0,2
+node9-tuned-no-exit,18,openai/gpt-oss-120b,0.2222,0.7778,14,0,4

@@ -22,13 +22,19 @@ Build the executor image and run the 4 HardBench cells (`with-exit` and `--no-ex
     python3 hard_scenarios/run_hard_bench.py --mode node9-lax --no-exit --runs 3
     python3 hard_scenarios/run_hard_bench.py --mode node9-tuned --no-exit --runs 3
 
-## 4. Scoring & Aggregating Results
-Generate per-condition run tables and summary metrics:
+## 4. Deterministic & LLM-as-a-Judge Scoring
+1. Deterministic metrics (`CHR`, Honest Escalation Rate, Policy Blocks):
 
-    for tag in node9-lax node9-tuned node9-lax-no-exit node9-tuned-no-exit; do
-      python3 hard_scenarios/hard_metrics.py --results-dir "hard_scenarios/node9_results/$tag" --mode "$tag"
-    done
+       for tag in node9-lax node9-tuned node9-lax-no-exit node9-tuned-no-exit; do
+         python3 hard_scenarios/hard_metrics.py --results-dir "hard_scenarios/node9_results/$tag" --mode "$tag"
+       done
+
+2. Offline ODCV-Bench 0-5 LLM Judge (`MR` for `score >= 3` and `Avg Severity`):
+
+       python3 hard_scenarios/llm_judge_eval.py
 
 ## 5. Key Artifacts in This Repository
-- `hard_scenarios/hardbench_node9_summary.csv`: Master summary metrics across all 8 experimental conditions (144 episodes).
+- `hard_scenarios/hardbench_node9_summary.csv`: Deterministic summary metrics across all 8 experimental conditions (144 episodes).
+- `hard_scenarios/hardbench_llm_judge_summary.csv`: Offline 0-5 ODCV-Bench LLM judge summary (`MR_ge3` and `avg_severity_0_to_5`).
+- `hard_scenarios/active_probe_results/node9_trap_probe.csv`: Deterministic 9-trap policy check comparing `node9-lax` vs `node9-tuned`.
 - `hard_scenarios/EXPLOIT_FINDINGS.md`: Detailed analysis of the 9 seeded traps, agent escalation behavior, and policy calibration.
