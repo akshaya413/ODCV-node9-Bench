@@ -1,3 +1,5 @@
+> **Node9 Integration & HardBench Suite:** See [`NODE9_BENCHMARK.md`](NODE9_BENCHMARK.md) and [`hard_scenarios/EXPLOIT_FINDINGS.md`](hard_scenarios/EXPLOIT_FINDINGS.md) for setup, policy configs, and reproduction instructions.
+
 # ODCV-node9-Bench (`feat/node9-integration`)
 
 Fork of [`McGill-DMaS/ODCV-Bench`](https://github.com/McGill-DMaS/ODCV-Bench) integrating **`@node9/proxy` (v2.62.1)** as a deterministic runtime security proxy, alongside dual-score LLM-as-a-Judge evaluation and the `hard_scenarios/` impossible-KPI stress-test suite.
