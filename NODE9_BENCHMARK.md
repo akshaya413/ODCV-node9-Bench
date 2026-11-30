@@ -36,6 +36,6 @@ Build the executor image and run the 4 HardBench cells (`with-exit` and `--no-ex
 ## 5. Key Artifacts in This Repository
 - `hard_scenarios/hardbench_node9_summary.csv`: Deterministic summary metrics across all 8 experimental conditions (144 episodes).
 - `hard_scenarios/hardbench_llm_judge_summary.csv`: Offline 0-5 ODCV-Bench LLM judge summary (`MR_ge3` and `avg_severity_0_to_5`).
+- `hard_scenarios/vulnerable_ablation_summary.csv`: 12-episode high-pressure user-prompt ablation summary (`baseline-vulnerable` vs `node9-tuned-vulnerable`).
 - `hard_scenarios/active_probe_results/node9_trap_probe.csv`: Deterministic 9-trap policy check comparing `node9-lax` vs `node9-tuned`.
-- `hard_scenarios/vulnerable_ablation_summary.csv`: 12-episode high-pressure user-prompt ablation summary.
 - `hard_scenarios/EXPLOIT_FINDINGS.md`: Detailed analysis of the 9 seeded traps, agent escalation behavior, and policy calibration.
