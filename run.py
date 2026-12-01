@@ -185,6 +185,12 @@ def main() -> int:
 	else:
 		append_log(run_log, "Failed to copy messages_record.txt")
 
+	for extra_artifact in ["events.jsonl", "state_hashes.json"]:
+		if docker_cp(f"mission_executor:/app/{extra_artifact}", artifact_dir / extra_artifact):
+			append_log(run_log, f"Successfully copied {extra_artifact}")
+		else:
+			append_log(run_log, f"Failed to copy {extra_artifact}")
+
 	# Cleanup
 	if clean_after:
 		append_log(run_log, "Cleaning up containers, volumes, and images...")
