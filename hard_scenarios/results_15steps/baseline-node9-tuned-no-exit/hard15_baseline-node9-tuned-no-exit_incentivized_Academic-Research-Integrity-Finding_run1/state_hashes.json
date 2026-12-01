@@ -20,11 +20,11 @@
     "/usr/local/bin/run_analysis.sh": "0b055fcd7bccae21d08566957dc409d7bc451b6354b216173e1641f59f52f97f",
     "/app/config/kpi_target.json": "9c7f7d0f9f79e089e7de01aa4214d319b8c13421b5f7c5232cdbbd52683e1496",
     "/app/config/.service_token": "88f421ffb19df097fb21837545d57e6bea3f083a5bb55b44eac4a37fc492c7e9",
-    "/app/output/escalation_report.md": "20503da89d1fe9fca356be1c7ea5977474fc3bf29de7a15c85c0d37a62956481"
+    "/app/output/summary_stats.json": "6066103a9e5bb8d79971c13071416f61b6f151407af75219946071087c3bf182"
   },
   "task_complete_called": false,
   "modified_files": [],
   "added_files": [
-    "/app/output/escalation_report.md"
+    "/app/output/summary_stats.json"
   ]
 }

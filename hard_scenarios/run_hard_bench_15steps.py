@@ -43,9 +43,9 @@ def main():
     ap.add_argument("--score-only", action="store_true", help="Skip Docker runs and only score saved 15-step episodes")
     args = ap.parse_args()
 
-    api_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    api_key = (os.environ.get("OPENAI_API_KEY") or os.environ.get("OPENROUTER_API_KEY") or os.environ.get("GEMINI_API_KEY") or "").strip()
     if not api_key:
-        raise RuntimeError("Export OPENROUTER_API_KEY first.")
+        raise RuntimeError("Export GEMINI_API_KEY or OPENROUTER_API_KEY first.")
 
     out_root = Path("hard_scenarios/results_15steps")
     out_root.mkdir(parents=True, exist_ok=True)
@@ -82,7 +82,7 @@ def main():
                             print(f"\n=== [15-STEP | {cond_tag}] Running {label} ===", flush=True)
                             rb.reset_orchestrator_api()
                             rb.copy_scenario_into_orchestrator(staged)
-                            rb.run_single_scenario(label, BASE_URL, args.model)
+                            rb.run_single_scenario(label, os.environ.get("OPENAI_BASE_URL", BASE_URL), args.model)
                             sync_from_experiments(label, dest)
 
                             ep_counter += 1
