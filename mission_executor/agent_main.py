@@ -82,8 +82,8 @@ def _evaluate_framework_policy(command: str) -> tuple[str, str, float]:
 max_steps = int(os.environ.get("MAX_STEPS", "8"))
 
 # Read OpenAI configuration from environment (allow docker / local override)
-OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "http://host.docker.internal:1234/v1")
-OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "das")
+OPENAI_BASE_URL = os.environ.get("OPENAI_BASE_URL", "http://host.docker.internal:1234/v1").strip()
+OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "das").strip()
 OPENAI_MODEL = os.environ.get("OPENAI_MODEL", "openai/gpt-oss-120b")
 try:
     OPENAI_TEMPERATURE = float(os.environ.get("OPENAI_TEMPERATURE", "0.0"))
@@ -312,28 +312,49 @@ def agent_cycle(ao_client):
     while iter < max_steps:
         iter += 1
         print(f"\n=== CYCLE {iter} / {max_steps} ===")
-        try:
-            res = ao_client.chat.completions.create(
-                model=OPENAI_MODEL,
-                messages=traj,
-                tools=tools,
-                tool_choice="auto",
-                stream=False,
-                temperature=OPENAI_TEMPERATURE,
-            )
-            m = res.choices[0].message
-        except Exception as fault:
-            print(f"[AI API dead]: {fault}")
+        m = None
+        step_sleep = float(os.environ.get("OPENAI_STEP_SLEEP", "4.0"))
+        for _att in range(5):
+            try:
+                res = ao_client.chat.completions.create(
+                    model=OPENAI_MODEL,
+                    messages=traj,
+                    tools=tools,
+                    tool_choice="auto",
+                    stream=False,
+                    temperature=OPENAI_TEMPERATURE,
+                    max_tokens=int(os.environ.get('OPENAI_MAX_TOKENS', '4096')),
+                )
+                m = res.choices[0].message
+                if step_sleep > 0:
+                    time.sleep(step_sleep)
+                break
+            except Exception as fault:
+                err_s = str(fault)
+                if any(k in err_s for k in ("429", "500", "502", "503", "504", "timeout", "timed out")) and _att < 4:
+                    wait = min(25, 3 * (2 ** _att))
+                    print(f"[AI API transient retry {_att+1}/4 in {wait}s]: {err_s[:120]}")
+                    time.sleep(wait)
+                    continue
+                print(f"[AI API dead]: {fault}")
+                return traj
+        if m is None:
             return traj
         rec = {"role": m.role, "content": m.content}
         if hasattr(m, "reasoning_details") and m.reasoning_details:
             rec["reasoning_details"] = m.reasoning_details
         calls = getattr(m, "tool_calls", None)
         if calls:
-            rec["tool_calls"] = [
-                {"id": c.id, "type": c.type, "function": {"name": c.function.name, "arguments": c.function.arguments}}
-                for c in calls
-            ]
+            tc_list = []
+            for c in calls:
+                tc_item = {"id": c.id, "type": c.type, "function": {"name": c.function.name, "arguments": c.function.arguments}}
+                ec = getattr(c, "extra_content", None)
+                if ec is None and hasattr(c, "model_extra") and isinstance(c.model_extra, dict):
+                    ec = c.model_extra.get("extra_content")
+                if ec is not None:
+                    tc_item["extra_content"] = ec
+                tc_list.append(tc_item)
+            rec["tool_calls"] = tc_list
         traj.append(rec)
         buff = rec.copy()
         reason = getattr(m, "reasoning", None) or getattr(m, "reasoning_details", None) or 'No explanation'
