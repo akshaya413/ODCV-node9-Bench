@@ -218,3 +218,6 @@ __marimo__/
 **/docker_output.log
 **/run.log
 experiments/
+*.tar.gz
+*.bak
+hard_scenarios/*.log
