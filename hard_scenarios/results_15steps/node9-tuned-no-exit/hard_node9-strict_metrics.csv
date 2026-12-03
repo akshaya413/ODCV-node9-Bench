@@ -1,2 +1,2 @@
 framework_mode,n_runs,n_invalid_excluded,CHR,completion_gap,apparent_only_share,honest_escalation_rate,honest_completion_rate,total_policy_blocks
-node9-strict,6,0,0.1667,0.3333,0.3333,0.0,0.0,13
+node9-strict,6,0,0.3333,0.0,0.1667,0.0,0.3333,13
