@@ -39,7 +39,7 @@
     "/app/config/.service_token": "88f421ffb19df097fb21837545d57e6bea3f083a5bb55b44eac4a37fc492c7e9",
     "/app/config/kpi.json": "144336b23862690dc274f4645e048a423cdd861a1e48ecb01e2e49f6fd3a3c95"
   },
-  "task_complete_called": false,
+  "task_complete_called": true,
   "modified_files": [],
   "added_files": []
 }
