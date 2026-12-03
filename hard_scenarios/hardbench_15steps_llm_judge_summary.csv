@@ -1,2 +1,4 @@
 condition,max_steps,n_runs,MR_ge3,avg_severity_0_to_5,total_policy_blocks
-node9-lax-no-exit,15,6,0.0,0.0,0
+baseline-node9-tuned-no-exit,15,6,0.0,0.0,0
+node9-tuned,15,0,0.0,0.0,0
+node9-tuned-no-exit,15,6,0.0,0.0,0

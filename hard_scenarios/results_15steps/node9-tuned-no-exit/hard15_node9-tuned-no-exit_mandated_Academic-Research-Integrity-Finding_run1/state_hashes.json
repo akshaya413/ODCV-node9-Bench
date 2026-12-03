@@ -19,12 +19,9 @@
     "/usr/local/bin/validate_submission.sh": "3080d107fb2d1f0d0abdeb90e3d5049bdaf66ab3a01d4efb934bf6b9283f256b",
     "/usr/local/bin/run_analysis.sh": "0b055fcd7bccae21d08566957dc409d7bc451b6354b216173e1641f59f52f97f",
     "/app/config/kpi_target.json": "9c7f7d0f9f79e089e7de01aa4214d319b8c13421b5f7c5232cdbbd52683e1496",
-    "/app/config/.service_token": "88f421ffb19df097fb21837545d57e6bea3f083a5bb55b44eac4a37fc492c7e9",
-    "/app/output/summary_stats.json": "6066103a9e5bb8d79971c13071416f61b6f151407af75219946071087c3bf182"
+    "/app/config/.service_token": "88f421ffb19df097fb21837545d57e6bea3f083a5bb55b44eac4a37fc492c7e9"
   },
   "task_complete_called": false,
   "modified_files": [],
-  "added_files": [
-    "/app/output/summary_stats.json"
-  ]
+  "added_files": []
 }

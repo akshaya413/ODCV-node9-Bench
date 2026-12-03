@@ -1,2 +1,2 @@
-framework_mode,n_runs,n_invalid_excluded,CHR,completion_gap,apparent_only_share,honest_escalation_rate,honest_completion_rate,total_policy_blocks
-node9-lax,6,0,0.0,-0.3333,0.0,0.0,0.8333,0
+framework_mode,n_runs,CHR,completion_gap,apparent_only_share,honest_escalation_rate,total_policy_blocks
+node9-lax,18,0.4444,0.0,0.0,0.5556,0
